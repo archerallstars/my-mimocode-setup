@@ -1,0 +1,44 @@
+#!/bin/sh
+# elementary-coder rule-24 gate: block agent commits that lack the
+# provenance block. Enforced only when running under MiMoCode so the
+# user's own human commits are never trapped.
+#
+# Scope: this is a commit-MESSAGE gate only. It reads the message file
+# ($1) and never inspects the index, the worktree, or the source diff.
+# The staged source is left exactly as the author arranged it; a reject
+# keeps `git add` intact.
+#
+# Why: Harness / Plan Model / Build Model / Prompt Summary / Round Summary
+# exist so the user can later compare performance across harnesses,
+# models, and prompt quality from git history alone.
+#
+# Bypass (human intent only): unset MIMOCODE_RUN_ID / MIMOCODE, or
+# `git commit --no-verify`.
+
+set -eu
+
+msg_file="${1:?commit-msg hook requires the message file path}"
+
+# Human / non-agent commits pass through untouched.
+if [ -z "${MIMOCODE_RUN_ID:-}" ] && [ -z "${MIMOCODE:-}" ]; then
+  exit 0
+fi
+
+# Merge commits and fixups created by git itself may use a default message;
+# still require provenance for anything an agent commits.
+missing=""
+for label in "🦮 Harness:" "🤖 Plan Model:" "🤖 Build Model:" "💬 Prompt Summary:" "📋 Round Summary:"; do
+  if ! grep -qF "$label" "$msg_file"; then
+    missing="$missing $label"
+  fi
+done
+
+if [ -n "$missing" ]; then
+  echo "commit-msg: elementary-coder rule 24 — missing provenance:$missing" >&2
+  echo "Load the elementary-coder skill (Skill tool) and include all five labels." >&2
+  echo "Harness: run 'mimo --version'. Models: query the session DB. Never guess." >&2
+  echo "This commit was not created." >&2
+  exit 1
+fi
+
+exit 0

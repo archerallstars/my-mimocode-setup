@@ -1,0 +1,17 @@
+{
+  "$schema": "https://mimo.xiaomi.com/mimocode/config.json",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "agent": {
+    "plan": { "model": "xiaomi/mimo-v2.6-pro" },
+    "build": { "model": "xiaomi/mimo-v2.6-flash" },
+    "compose": { "disable": true }
+  },
+  "skills": {
+    "paths": [
+      "__SKILLS_DIR__"
+    ]
+  },
+  "tools": {
+    "plan_exit": false
+  }
+}
