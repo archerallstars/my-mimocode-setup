@@ -13,9 +13,11 @@ redistribute for any purpose.
 |------|-------------|---------|
 | `skills/elementary-coder/` | `~/.config/mimocode/skills/elementary-coder/` | Readable code standard + commit provenance (rule 24) |
 | `skills/plan-review-gate/` | `~/.config/mimocode/skills/plan-review-gate/` | Mandatory plan-document reviewer before a plan is final |
-| `config/mimocode.jsonc` | `~/.config/mimocode/mimocode.jsonc` | Model/agent defaults (plan vs build), skill path, `plan_exit: false` |
+| `config/mimocode.jsonc` | `~/.config/mimocode/mimocode.jsonc` | Model/agent defaults (plan vs build), skill path, `plan_exit: false`, `keybinds` (`input_clear: "none"` to stop `ctrl+c` from wiping typed input) |
 | `hooks/commit-msg` | git `core.hooksPath` → `commit-msg` | Rejects agent commits missing the provenance block |
 | `rules/GLOBAL-RULES.md` | agent memory (see below) | Process rules every agent on this setup should follow |
+
+Note: MiMoCode v0.1.18+ migrates `keybinds` from `mimocode.jsonc` into `~/.config/mimocode/tui.json` on the first TUI launch if `tui.json` does not exist yet (backing up `mimocode.jsonc` to `mimocode.jsonc.tui-migration.bak`); if `tui.json` already exists, migration is skipped and `keybinds` remains in `mimocode.jsonc`.
 
 **Not in this repo (never publish these):**
 

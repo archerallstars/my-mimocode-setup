@@ -25,6 +25,10 @@ install on a fresh device.
       `plan-review-gate`
 - [ ] After install: agent commit without provenance block is rejected by
       `hooks/commit-msg`
+- [ ] After install: pressing `ctrl+c` while typing in the TUI prompt input
+      box does not clear non-empty input (`keybinds.input_clear: "none"`), but
+      pressing `ctrl+c` on an empty input box still triggers `app_exit` as
+      expected
 
 ## Not features
 

@@ -13,5 +13,8 @@
   },
   "tools": {
     "plan_exit": false
+  },
+  "keybinds": {
+    "input_clear": "none"
   }
 }
